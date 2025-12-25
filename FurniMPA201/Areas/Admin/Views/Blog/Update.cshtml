@@ -1,0 +1,45 @@
+﻿@model Blog
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <form method="post">
+                <div class="text-danger" asp-validation-summary="All"></div>
+                <div class="form-group">
+                    <label for="formGroupExampleInput">Title</label>
+                    <input class="form-control" id="formGroupExampleInput" asp-for="@Model.Title">
+                    <span asp-validation-for="@Model.Title" class="text-danger" style="font-size: 0.875rem; font-weight: bold; padding-top: 5px;"></span>
+                </div>
+                <div class="form-group">
+                    <label for="formGroupExampleInput">Text</label>
+                    <input class="form-control" id="formGroupExampleInput" asp-for="@Model.Text">
+                    <span asp-validation-for="@Model.Text" class="text-danger" style="font-size: 0.875rem; font-weight: bold; padding-top: 5px;"></span>
+                </div>
+                <div class="form-group">
+                    <label for="formGroupExampleInput">Image Name</label>
+                    <input class="form-control" id="formGroupExampleInput" asp-for="@Model.ImageName">
+                    <span asp-validation-for="@Model.ImageName" class="text-danger" style="font-size: 0.875rem; font-weight: bold; padding-top: 5px;"></span>
+                </div>
+                <div class="form-group">
+                    <label for="formGroupExampleInput">Image Url</label>
+                    <input class="form-control" id="formGroupExampleInput" asp-for="@Model.ImageUrl">
+                    <span asp-validation-for="@Model.ImageUrl" class="text-danger" style="font-size: 0.875rem; font-weight: bold; padding-top: 5px;"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="formGroupExampleInput6">Category Id</label>
+                    <select asp-for="EmployeeId">
+                        @foreach (Employee employee in ViewBag.Employees)
+                        {
+                            <option value="@employee.Id">@employee.FirstName</option>
+                        }
+                    </select>
+                    <span asp-validation-for="EmployeeId" class="text-danger d-block" style="font-size: 0.875rem; font-weight: bold; padding-top: 5px;"></span>
+                </div>
+
+                <a asp-area="Admin" asp-controller="Blog" asp-action="Index" class="btn btn-primary">Cancel</a>
+                <button type="submit" class="btn btn-primary btn-block">Submit</button>
+            </form>
+        </div>
+    </div>
+</div>

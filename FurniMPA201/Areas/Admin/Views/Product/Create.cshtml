@@ -1,0 +1,36 @@
+﻿@model Product
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <form method="post" asp-area="Admin" asp-controller="Product" asp-action="Create">
+                <div class="form-group">
+                    <label asp-for="@Model.Name">Name</label>
+                    <input class="form-control" asp-for="@Model.Name">
+                    <span asp-validation-for="@Model.Name" class="text-danger" style="font-size: 0.875rem; font-weight: bold; padding-top: 5px;"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="@Model.Price">Price</label>
+                    <input class="form-control" asp-for="@Model.Price">
+                    <span asp-validation-for="@Model.Price" class="text-danger d-block" style="font-size: 0.875rem; font-weight: bold; padding-top: 5px;"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="@Model.ImageName">Image Name</label>
+                    <input class="form-control" asp-for="@Model.ImageName">
+                    <span asp-validation-for="@Model.ImageName" class="text-danger d-block" style="font-size: 0.875rem; font-weight: bold; padding-top: 5px;"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="@Model.ImageUrl">Image Url</label>
+                    <input class="form-control" asp-for="@Model.ImageUrl">
+                    <span asp-validation-for="@Model.ImageUrl" class="text-danger d-block" style="font-size: 0.875rem; font-weight: bold; padding-top: 5px;"></span>
+                </div>
+
+                <a asp-area="Admin" asp-controller="Product" asp-action="Index">Cancel</a>
+                <button type="submit" class="btn btn-primary btn-block">Submit</button>
+            </form>
+        </div>
+    </div>
+</div>

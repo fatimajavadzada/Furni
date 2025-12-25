@@ -1,0 +1,50 @@
+﻿@model List<Product>
+
+<div class="container my-3">
+	<div class="row">
+		<div class="mb-4 col-4"> <a class="btn btn-success btn-lg" asp-action="Create">Create New Product</a></div>
+	</div>
+	<div class="row">
+		<div class="col-14">
+			<table class="table table-striped">
+				<thead>
+					<tr>
+						<th scope="col">Id</th>
+						<th scope="col">Name</th>
+						<th scope="col">Price</th>
+						<th scope="col">Image</th>
+						<th scope="col">Created Date</th>
+						<th scope="col">Update Date</th>
+						<th scope="col">Actions</th>
+					</tr>
+				</thead>
+				<tbody>
+					@foreach (var product in Model)
+					{
+						<tr>
+							<th scope="row">@product.Id</th>
+							<td>@product.Name</td>
+							<td>@product.Price</td>
+							<td>
+								<img src="@product.ImageUrl" alt="Alternate Text" />
+							</td>
+							<td>@product.CreatedDate</td>
+							<td>@product.UpdatedDate</td>
+							<td class="d-flex gap-2">
+								<a class="btn btn-warning" href="#">Update</a>
+
+								<form asp-area="Admin"
+									  asp-controller="Product"
+									  asp-action="Delete"
+									  method="post"
+									  asp-route-id="@product.Id">
+									<button type="submit" class="btn btn-danger">Delete</button>
+								</form>
+							</td>
+						</tr>
+					}<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-frameset.dtd">`
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
